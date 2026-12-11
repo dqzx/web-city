@@ -1,0 +1,513 @@
+// ===== Переменные =====
+$primary-color: #1f4e79;
+$accent-color: #c8102e;
+$text-color: #222;
+$bg-color: #f4f6f9;
+$white: #fff;
+$font-stack: 'Open Sans', Arial, sans-serif;
+$spacing-unit: 16px;
+$radius: 8px;
+
+// ===== Миксины =====
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-style($bg: $primary-color) {
+  padding: 10px 20px;
+  border: none;
+  border-radius: $radius;
+  background-color: $bg;
+  color: $white;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken($bg, 10%);
+  }
+}
+
+// ===== Базовый класс для наследования =====
+%card {
+  background-color: $white;
+  border-radius: $radius;
+  padding: $spacing-unit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+// ===== Универсальный селектор =====
+* {
+  box-sizing: border-box;
+}
+
+// ===== Страница =====
+body {
+  margin: 0;
+  font-family: $font-stack;
+  line-height: 1.6;
+  color: $text-color;
+  background-color: $bg-color;
+
+  // шапка прилипает к верху (sticky)
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: $primary-color;
+    padding: 10px $spacing-unit;
+    text-align: center;
+
+    .logo {
+      color: $white;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav {
+      ul {
+        @include flex-center;
+        flex-wrap: wrap;
+        gap: 5px;
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+
+        li {
+          a {
+            display: block;
+            padding: 5px 12px;
+            border-radius: $radius;
+            color: $white;
+            text-decoration: none;
+
+            &:link {
+              color: $white;
+            }
+
+            &:visited {
+              color: #cfe0f1;
+            }
+
+            &:hover {
+              background-color: rgba(255, 255, 255, 0.2);
+            }
+
+            // при нажатии ссылка чуть «проседает» (relative)
+            &:active {
+              position: relative;
+              top: 1px;
+            }
+
+            &.active {
+              background-color: $accent-color;
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: $spacing-unit;
+
+    // дочерний комбинатор
+    > section {
+      margin-bottom: $spacing-unit * 2;
+    }
+
+    h1,
+    h2 {
+      color: $primary-color;
+    }
+
+    // псевдоэлемент: красная линия под заголовком
+    h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      margin-top: 5px;
+      background-color: $accent-color;
+    }
+
+    q:lang(ru) {
+      quotes: '«' '»';
+    }
+
+    mark {
+      background-color: #ffe08a;
+    }
+
+    blockquote {
+      @extend %card;
+      margin: $spacing-unit 0;
+      border-left: 4px solid $accent-color;
+      font-style: italic;
+    }
+
+    // обтекание картинки текстом
+    .float-img {
+      float: right;
+      width: 40%;
+      margin: 0 0 10px 20px;
+      border-radius: $radius;
+    }
+
+    .clear {
+      clear: both;
+    }
+
+    // галерея
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: $spacing-unit;
+
+      figure {
+        @extend %card;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+
+        img {
+          display: block;
+          width: 100%;
+          height: 200px;
+          object-fit: cover;
+        }
+
+        figcaption {
+          padding: 8px;
+          text-align: center;
+        }
+      }
+    }
+
+    // карточки (новости, транспорт, театры)
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: $spacing-unit;
+
+      article {
+        @extend %card;
+
+        h3 {
+          margin-top: 0;
+          color: $primary-color;
+        }
+
+        // у первой карточки — красная полоска
+        &:first-child {
+          border-top: 4px solid $accent-color;
+        }
+      }
+    }
+
+    // таблица
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: $white;
+
+      th,
+      td {
+        padding: 8px;
+        border: 1px solid #ccc;
+        text-align: left;
+      }
+
+      th {
+        background-color: $primary-color;
+        color: $white;
+      }
+
+      tr:nth-child(even) {
+        background-color: #eef2f7;
+      }
+
+      td:nth-of-type(1) {
+        font-weight: 700;
+      }
+    }
+
+    details {
+      @extend %card;
+      margin-bottom: 10px;
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+    }
+
+    aside {
+      @extend %card;
+      background-color: #fff8e1;
+    }
+
+    // о разработчике
+    .photo {
+      float: left;
+      width: 200px;
+      margin: 0 20px 10px 0;
+      border-radius: $radius;
+    }
+
+    .skill {
+      margin-bottom: 10px;
+
+      .bar {
+        background-color: #ddd;
+        border-radius: $radius;
+
+        .fill {
+          background-color: $primary-color;
+          color: $white;
+          padding: 2px 8px;
+          border-radius: $radius;
+          text-align: right;
+        }
+      }
+    }
+
+    // форма
+    form {
+      @extend %card;
+      max-width: 600px;
+
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+      }
+
+      // атрибутный селектор
+      input[type='text'],
+      input[type='email'],
+      textarea,
+      select {
+        width: 100%;
+        padding: 8px;
+        border: 2px solid #ccc;
+        border-radius: $radius;
+        font: inherit;
+
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+        }
+
+        &:disabled {
+          background-color: #eee;
+        }
+      }
+
+      // валидация средствами CSS
+      :required:not(:placeholder-shown):invalid {
+        border-color: red;
+      }
+
+      :required:not(:placeholder-shown):valid {
+        border-color: green;
+      }
+
+      button {
+        @include button-style($accent-color);
+        margin-top: 15px;
+      }
+    }
+  }
+
+  footer {
+    background-color: $primary-color;
+    color: $white;
+    text-align: center;
+    padding: $spacing-unit;
+  }
+
+  // кнопка «Наверх» всегда в углу окна (fixed)
+  #to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    @include flex-center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: $accent-color;
+    color: $white;
+    text-decoration: none;
+  }
+}
+
+// ===== Адаптивность =====
+@media (max-width: 600px) {
+  body main {
+    .float-img,
+    .photo {
+      float: none;
+      width: 100%;
+      margin: 0 0 10px;
+    }
+  }
+}
+
+// ===== Южный парк (только HTML + CSS) =====
+.scene {
+  @include flex-center;
+  flex-wrap: wrap;
+  gap: 50px 20px;
+  padding: 30px 10px 50px;
+  border-radius: $radius;
+  background: linear-gradient(#8fd3f4 65%, $white 65%);
+
+  .kid {
+    position: relative;
+    width: 120px;
+    height: 170px;
+
+    // голова
+    .head {
+      position: absolute;
+      top: 20px;
+      left: 5px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background-color: #ffe0c2;
+      border: 2px solid #000;
+      z-index: 2;
+    }
+
+    // шапка
+    .hat {
+      position: absolute;
+      top: 15px;
+      left: 8px;
+      width: 104px;
+      height: 50px;
+      border-radius: 52px 52px 0 0;
+      z-index: 3;
+    }
+
+    // глаза, зрачок — псевдоэлемент
+    .eye {
+      position: absolute;
+      top: 65px;
+      width: 30px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: $white;
+      border: 2px solid #000;
+      z-index: 4;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 9px;
+        left: 10px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #000;
+      }
+    }
+
+    .left {
+      left: 30px;
+    }
+
+    .right {
+      left: 60px;
+    }
+
+    // куртка
+    .body {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 100px;
+      height: 60px;
+      border-radius: 30px 30px 5px 5px;
+      border: 2px solid #000;
+      z-index: 1;
+    }
+
+    p {
+      position: absolute;
+      bottom: -45px;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+    }
+  }
+
+  // цвета каждого персонажа
+  .stan {
+    .hat { background-color: #2c55a8; }
+    .body { background-color: #8a5a3c; }
+  }
+
+  .kyle {
+    .hat { background-color: #3fae3a; }
+    .body { background-color: #f2752b; }
+  }
+
+  .cartman {
+    .hat { background-color: #2fb5b9; }
+    .body { background-color: #d7263d; }
+  }
+
+  // у Кенни вместо шапки — капюшон
+  .kenny {
+    .hat {
+      height: 115px;
+      border-radius: 50%;
+      background-color: #f47a20;
+      border: 2px solid #000;
+      z-index: 2;
+    }
+
+    .head {
+      top: 42px;
+      left: 25px;
+      width: 70px;
+      height: 70px;
+      z-index: 3;
+    }
+
+    .eye {
+      top: 55px;
+      width: 24px;
+      height: 22px;
+
+      &::after {
+        top: 7px;
+        left: 8px;
+      }
+    }
+
+    .left {
+      left: 35px;
+    }
+
+    .right {
+      left: 61px;
+    }
+
+    .body { background-color: #f47a20; }
+  }
+}
